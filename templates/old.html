@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Existing User - Blood Bank System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <a href="/">Blood Bank System</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/#about"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="#contact"><i class="fas fa-phone"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="existing-user-page">
+        <div class="container">
+            <div class="page-header">
+                <div class="header-content">
+                    <h1>Welcome Back!</h1>
+                    <p>Choose your action to help save lives or get the help you need</p>
+                </div>
+            </div>
+
+            <div class="action-cards">
+                <div class="action-card donate-card">
+                    <div class="card-icon">
+                        <i class="fas fa-hand-holding-medical"></i>
+                    </div>
+                    <div class="card-content">
+                        <h2>Donate Blood</h2>
+                        <p>Share your life-giving gift with those in need. Your donation can save up to three lives.</p>
+                        <ul class="benefits">
+                            <li><i class="fas fa-heart"></i> Save lives</li>
+                            <li><i class="fas fa-star"></i> Health benefits</li>
+                            <li><i class="fas fa-award"></i> Recognition</li>
+                        </ul>
+                        <a href="/donor" class="btn btn-primary">
+                            <i class="fas fa-tint"></i>
+                            Donate Now
+                        </a>
+                    </div>
+                    <div class="card-decoration">
+                        <div class="floating-element"></div>
+                        <div class="floating-element"></div>
+                    </div>
+                </div>
+
+                <div class="action-card receive-card">
+                    <div class="card-icon">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                    <div class="card-content">
+                        <h2>Request Blood</h2>
+                        <p>Find the blood type you need quickly and efficiently. We're here to help in emergencies.</p>
+                        <ul class="benefits">
+                            <li><i class="fas fa-clock"></i> Quick response</li>
+                            <li><i class="fas fa-shield-alt"></i> Safe supply</li>
+                            <li><i class="fas fa-network-wired"></i> Wide network</li>
+                        </ul>
+                        <a href="/receive" class="btn btn-secondary">
+                            <i class="fas fa-search"></i>
+                            Request Blood
+                        </a>
+                    </div>
+                    <div class="card-decoration">
+                        <div class="floating-element"></div>
+                        <div class="floating-element"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Contact Section -->
+            <div class="emergency-section">
+                <div class="emergency-card">
+                    <div class="emergency-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="emergency-content">
+                        <h3>Emergency Blood Request?</h3>
+                        <p>Call our 24/7 helpline for immediate assistance</p>
+                        <a href="tel:+1234567890" class="emergency-btn">
+                            <i class="fas fa-phone"></i>
+                            Call Now: +1 (234) 567-890
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="quick-stats">
+                <div class="stat-item">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-content">
+                        <span class="stat-number">5,000+</span>
+                        <span class="stat-label">Active Donors</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-tint"></i>
+                    <div class="stat-content">
+                        <span class="stat-number">2,500+</span>
+                        <span class="stat-label">Units Available</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-hospital"></i>
+                    <div class="stat-content">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Partner Hospitals</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-heart"></i>
+                    <div class="stat-content">
+                        <span class="stat-number">1,200+</span>
+                        <span class="stat-label">Lives Saved</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blood Compatibility Quick Reference -->
+            <div class="compatibility-section">
+                <h2>Quick Blood Type Reference</h2>
+                <div class="blood-types">
+                    <div class="blood-type-card universal-donor">
+                        <div class="blood-badge">O-</div>
+                        <h4>Universal Donor</h4>
+                        <p>Can donate to all blood types</p>
+                    </div>
+                    <div class="blood-type-card universal-recipient">
+                        <div class="blood-badge">AB+</div>
+                        <h4>Universal Recipient</h4>
+                        <p>Can receive from all blood types</p>
+                    </div>
+                    <div class="blood-type-card common-types">
+                        <div class="blood-badge">O+</div>
+                        <h4>Most Common</h4>
+                        <p>38% of population</p>
+                    </div>
+                    <div class="blood-type-card rare-types">
+                        <div class="blood-badge">AB-</div>
+                        <h4>Rarest Type</h4>
+                        <p>Only 0.6% of population</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.action-card, .stat-item, .blood-type-card');
+            elements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+
+        // Add hover effects for stats
+        document.querySelectorAll('.stat-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+
+</html>

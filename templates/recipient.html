@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Request - Blood Bank System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <a href="/">Blood Bank System</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/#about"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="#contact"><i class="fas fa-phone"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="registration-page">
+        <div class="container">
+            <div class="registration-container">
+                <div class="form-header">
+                    <div class="icon-circle">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h1>Request Blood</h1>
+                    <p>Make sure you are registered as a person in the system before submitting a request.</p>
+                </div>
+
+                <form id="requestForm" class="registration-form" novalidate>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="aadhar">
+                                <i class="fas fa-id-card"></i>
+                                Aadhar Number
+                            </label>
+                            <input type="text" id="aadhar" name="aadhar" inputmode="numeric" pattern="\d*" placeholder="Enter 12-digit Aadhar" maxlength="12" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bloodType">
+                                <i class="fas fa-tint"></i>
+                                Blood Type
+                            </label>
+                            <select id="bloodType" name="bloodType" required>
+                                <option value="">Choose...</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="units">
+                                <i class="fas fa-hashtag"></i>
+                                Units Required
+                            </label>
+                            <input type="number" id="units" name="units" min="1" placeholder="Enter number of units" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-rupee-sign"></i>
+                                Amount per Unit
+                            </label>
+                            <input type="text" id="amountPerUnit" readonly style="background-color: #f8f9fa; border: 1px solid #ced4da; padding: 0.375rem 0.75rem;">
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-calculator"></i>
+                                Total Amount
+                            </label>
+                            <input type="text" id="totalAmount" readonly style="background-color: #f8f9fa; border: 1px solid #ced4da; padding: 0.375rem 0.75rem;">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="donationDate">
+                                <i class="fas fa-calendar-alt"></i>
+                                Required Date
+                            </label>
+                            <input type="date" id="donationDate" name="donationDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notes">
+                                <i class="fas fa-sticky-note"></i>
+                                Notes (Optional)
+                            </label>
+                            <textarea id="notes" name="notes" rows="3" placeholder="Any additional notes..."></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="window.history.back()">
+                            <i class="fas fa-arrow-left"></i>
+                            Back
+                        </button>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <i class="fas fa-paper-plane"></i>
+                            Submit Request
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" id="resetBtn">
+                            <i class="fas fa-undo"></i>
+                            Reset
+                        </button>
+                    </div>
+                </form>
+
+                <div id="alertArea" style="margin-top:16px;"></div>
+
+                <!-- Review Modal -->
+                <div class="modal fade" id="reviewModal" tabindex="-1" aria-labelledby="reviewModalLabel" aria-hidden="true">
+                  <div class="modal-dialog">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="reviewModalLabel">Review Your Request</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div class="modal-body" id="reviewModalBody">
+                        <p><strong>Aadhar Number:</strong> <span id="reviewAadhar"></span></p>
+                        <p><strong>Blood Type:</strong> <span id="reviewBloodType"></span></p>
+                        <p><strong>Units Required:</strong> <span id="reviewUnits"></span></p>
+                        <p><strong>Required Date:</strong> <span id="reviewDate"></span></p>
+                        <p><strong>Amount per Unit:</strong> ₹<span id="reviewAmountPerUnit"></span></p>
+                        <p><strong>Total Amount:</strong> ₹<span id="reviewTotalAmount"></span></p>
+                        <p><strong>Notes:</strong> <span id="reviewNotes"></span></p>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Edit</button>
+                        <button type="button" class="btn btn-primary" id="confirmSubmit">Confirm Request</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Success Modal -->
+                <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+                  <div class="modal-dialog">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="successModalLabel">Success</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div class="modal-body" id="successModalBody">
+                        Blood request submitted successfully.
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-footer">
+                    <p>Need to register first? <a href="/new">Register as new user</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+  <script>
+    (function(){
+      const form = document.getElementById('requestForm');
+      const alertArea = document.getElementById('alertArea');
+      const submitBtn = document.getElementById('submitBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      function showAlert(type, message) {
+        alertArea.innerHTML = `
+          <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>`;
+      }
+
+      const bloodPrices = {
+        'O-': 5000,
+        'O+': 4000,
+        'A-': 3500,
+        'A+': 3000,
+        'B-': 3500,
+        'B+': 3000,
+        'AB-': 2500,
+        'AB+': 2000
+      };
+
+      function updateAmount() {
+        const bloodType = document.getElementById('bloodType').value;
+        const units = parseInt(document.getElementById('units').value) || 0;
+        const amountPerUnit = bloodPrices[bloodType] || 0;
+        const totalAmount = amountPerUnit * units;
+
+        document.getElementById('amountPerUnit').value = amountPerUnit;
+        document.getElementById('totalAmount').value = totalAmount;
+      }
+
+      document.getElementById('bloodType').addEventListener('change', updateAmount);
+      document.getElementById('units').addEventListener('input', updateAmount);
+
+      function validateFormData(data) {
+        const aadharValid = /^\d{12}$/.test(data.aadhar || '');
+        if (!aadharValid) return { ok: false, msg: 'Aadhar must be exactly 12 digits.' };
+
+        if (!data.bloodType) return { ok: false, msg: 'Please select a blood type.' };
+        if (!data.units || data.units < 1) return { ok: false, msg: 'Please enter valid units (at least 1).' };
+        if (!data.donationDate) return { ok: false, msg: 'Please select the required date.' };
+
+        return { ok: true };
+      }
+
+      form.addEventListener('submit', async function(e){
+        e.preventDefault();
+        alertArea.innerHTML = '';
+
+        const formData = {
+          aadhar: document.getElementById('aadhar').value.trim(),
+          bloodType: document.getElementById('bloodType').value,
+          units: document.getElementById('units').value.trim(),
+          donationDate: document.getElementById('donationDate').value,
+          notes: document.getElementById('notes').value.trim()
+        };
+
+        const valid = validateFormData(formData);
+        if (!valid.ok) {
+          showAlert('warning', valid.msg);
+          return;
+        }
+
+        // Populate review modal
+        document.getElementById('reviewAadhar').textContent = formData.aadhar;
+        document.getElementById('reviewBloodType').textContent = formData.bloodType;
+        document.getElementById('reviewUnits').textContent = formData.units;
+        document.getElementById('reviewDate').textContent = formData.donationDate;
+        document.getElementById('reviewAmountPerUnit').textContent = document.getElementById('amountPerUnit').value;
+        document.getElementById('reviewTotalAmount').textContent = document.getElementById('totalAmount').value;
+        document.getElementById('reviewNotes').textContent = formData.notes || 'None';
+
+        // Show modal
+        const reviewModal = new bootstrap.Modal(document.getElementById('reviewModal'));
+        reviewModal.show();
+
+        // Handle confirm click
+        document.getElementById('confirmSubmit').onclick = async function() {
+            const confirmBtn = document.getElementById('confirmSubmit');
+            confirmBtn.disabled = true;
+            confirmBtn.innerText = 'Processing...';
+
+            try {
+              const resp = await fetch('/receive', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+              });
+
+              const payload = await resp.json().catch(()=>({}));
+
+              if (resp.ok) {
+                // Hide review modal
+                const reviewModalInstance = bootstrap.Modal.getInstance(document.getElementById('reviewModal'));
+                if (reviewModalInstance) reviewModalInstance.hide();
+
+                // Show success modal
+                document.getElementById('successModalBody').textContent = payload.message || 'Blood request submitted successfully.';
+                const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+                successModal.show();
+                form.reset();
+                updateAmount();
+              } else {
+                // Hide review modal to show error on main page
+                const reviewModalInstance = bootstrap.Modal.getInstance(document.getElementById('reviewModal'));
+                if (reviewModalInstance) reviewModalInstance.hide();
+
+                const errMsg = payload.error || `Server returned status ${resp.status}`;
+                showAlert('danger', `<strong>Error:</strong> ${errMsg}`);
+              }
+            } catch (err) {
+              // Hide review modal
+              const reviewModalInstance = bootstrap.Modal.getInstance(document.getElementById('reviewModal'));
+              if (reviewModalInstance) reviewModalInstance.hide();
+
+              showAlert('danger', `<strong>Network error:</strong> ${err.message}`);
+            } finally {
+              confirmBtn.disabled = false;
+              confirmBtn.innerText = 'Confirm Request';
+            }
+        };
+      });
+
+      resetBtn.addEventListener('click', function(){
+        form.reset();
+        alertArea.innerHTML = '';
+        updateAmount(); // Reset amounts
+        // Reset confirmSubmit handler on reset
+        document.getElementById('confirmSubmit').onclick = null;
+        // Close any open modals
+        const reviewModal = bootstrap.Modal.getInstance(document.getElementById('reviewModal'));
+        if (reviewModal) reviewModal.hide();
+        const successModal = bootstrap.Modal.getInstance(document.getElementById('successModal'));
+        if (successModal) successModal.hide();
+      });
+
+      // default required date to today
+      const dateInput = document.getElementById('donationDate');
+      if (dateInput && !dateInput.value) {
+        const today = new Date().toISOString().slice(0,10);
+        dateInput.value = today;
+      }
+
+      // Initialize amounts on load
+      updateAmount();
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

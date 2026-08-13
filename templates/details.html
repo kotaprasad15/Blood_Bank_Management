@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Sidebar active state handling */
+        .sidebar-nav a.active {
+            background: var(--color-background);
+            border-left-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>Blood Bank System</span>
+            </a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/#about"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="#contact"><i class="fas fa-phone"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard-page">
+        <div class="sidebar">
+            <ul class="sidebar-nav">
+                <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" id="totalPersonsBtn"><i class="fas fa-users"></i> Total Persons</a></li>
+                <li><a href="#" id="contactsBtn"><i class="fas fa-address-book"></i> Contacts</a></li>
+                <li><a href="#" id="addressesBtn"><i class="fas fa-map-marker-alt"></i> Address</a></li>
+                <li><a href="#" id="donorsBtn"><i class="fas fa-hand-holding-heart"></i> Donors</a></li>
+                <li><a href="#" id="recipientsBtn"><i class="fas fa-procedures"></i> Recipients</a></li>
+                <li><a href="#" id="transactionsBtn"><i class="fas fa-receipt"></i> Transactions</a></li>
+                <li><a href="#" id="bloodDetailsBtn"><i class="fas fa-vial"></i> Blood Management</a></li>
+                <li><a href="#" id="branchDetailsBtn"><i class="fas fa-building"></i> Branch Details</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Welcome to the Dashboard</h1>
+                <p>Manage your blood bank system efficiently.</p>
+            </div>
+            <div id="contentSection"></div>
+        </div>
+    </div>
+
+    <!-- Edit Person Modal -->
+    <div id="editPersonModal" class="modal">
+        <div class="modal-content">
+            <h2>Edit Person Details</h2>
+            <form id="editPersonForm" class="registration-form" style="padding: 0; text-align: left;">
+                <input type="hidden" id="editAadhar">
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="editName">Full Name</label>
+                    <input type="text" id="editName" required>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="editDob">Date of Birth</label>
+                    <input type="date" id="editDob" required>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="editGender">Gender</label>
+                    <select id="editGender" required>
+                        <option value="M">Male</option>
+                        <option value="F">Female</option>
+                        <option value="O">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="editBloodGroup">Blood Group</label>
+                    <select id="editBloodGroup" required>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        async function fetchData(url, title, columns, mapFunc) {
+            const response = await fetch(url);
+            const data = await response.json();
+            const contentSection = document.getElementById('contentSection');
+
+            let tableHTML = `
+                <div class="card">
+                    <h2>${title}</h2>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>${columns.map(col => `<th>${col}</th>`).join('')}</tr>
+                            </thead>
+                            <tbody>
+                                ${data.map(mapFunc).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+
+            contentSection.innerHTML = tableHTML;
+        }
+
+        document.getElementById('totalPersonsBtn').addEventListener('click', async (e) => {
+            setActiveLink(e.target);
+            fetchData('/total_persons', 'Person Details', ['Name', 'Date of Birth', 'Gender', 'Age', 'Blood Type', 'Actions'], person => `
+                <tr>
+                    <td>${person.name}</td>
+                    <td>${person.dob}</td>
+                    <td>${person.gender}</td>
+                    <td>${person.age} years</td>
+                    <td><span class="blood-type" style="width:30px;height:30px;font-size:0.8rem;">${person.bloodType}</span></td>
+                    <td>
+                        <button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.8rem; color: var(--color-primary); border-color: var(--color-primary); margin-right: 5px;" 
+                            data-person='${JSON.stringify(person).replace(/'/g, "&apos;")}' onclick="editPerson(this)">
+                            Edit
+                        </button>
+                        <button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.8rem; color: var(--color-error); border-color: var(--color-error);" 
+                            data-aadhar="${person.aadhar}" onclick="deletePerson(this)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>`);
+        });
+
+        document.getElementById('contactsBtn').addEventListener('click', (e) => {
+            setActiveLink(e.target);
+            fetchData('/contacts', 'Contact Details', ['Name', 'Aadhar', 'Contact Number'], contact => `
+                <tr>
+                    <td>${contact.name}</td>
+                    <td>${contact.aadhar}</td>
+                    <td>${contact.contactNumber}</td>
+                </tr>`);
+        });
+
+        document.getElementById('addressesBtn').addEventListener('click', (e) => {
+            setActiveLink(e.target);
+            fetchData('/addresses', 'Address Details', ['Aadhar', 'Name', 'Door Number', 'Street Name', 'City', 'State'], address => `
+                <tr>
+                    <td>${address.aadhar}</td>
+                    <td>${address.name}</td>
+                    <td>${address.d_no}</td>
+                    <td>${address.streetName}</td>
+                    <td>${address.city}</td>
+                    <td>${address.state}</td>
+                </tr>`);
+        });
+
+        document.getElementById('donorsBtn').addEventListener('click', (e) => {
+            setActiveLink(e.target);
+            fetchData('/donors', 'Donor Details', ['Aadhar', 'Name', 'Last Donation Date', 'Total Units', 'Blood Type'], donor => `
+                <tr>
+                    <td>${donor.aadhar}</td>
+                    <td>${donor.name}</td>
+                    <td>${donor.lastDonationDate}</td>
+                    <td>${donor.totalUnits}</td>
+                    <td><span class="blood-type" style="width:30px;height:30px;font-size:0.8rem;">${donor.bloodType}</span></td>
+                </tr>`);
+        });
+
+        document.getElementById('recipientsBtn').addEventListener('click', (e) => {
+            setActiveLink(e.target);
+            fetchData('/recipients', 'Recipient Details', ['Aadhar', 'Name', 'Quantity Required', 'Blood Type'], recipient => `
+                <tr>
+                    <td>${recipient.aadhar}</td>
+                    <td>${recipient.name}</td>
+                    <td>${recipient.quantityRequired}</td>
+                    <td><span class="blood-type" style="width:30px;height:30px;font-size:0.8rem;">${recipient.bloodType}</span></td>
+                </tr>`);
+        });
+
+        document.getElementById('transactionsBtn').addEventListener('click', (e) => {
+            setActiveLink(e.target);
+            fetchData('/transactions', 'Transaction Details', ['Donation ID', 'Donor Name', 'Recipient Name', 'Donation Date', 'Payment ID', 'Amount', 'Blood ID'], transaction => `
+                <tr>
+                    <td>${transaction.donationId}</td>
+                    <td>${transaction.donorName}</td>
+                    <td>${transaction.recipientName}</td>
+                    <td>${transaction.donationDate}</td>
+                    <td>${transaction.paymentId}</td>
+                    <td>₹${transaction.amount.toFixed(2)}</td>
+                    <td>${transaction.bloodId}</td>
+                </tr>`);
+        });
+
+        document.getElementById('bloodDetailsBtn').addEventListener('click', (e) => {
+            setActiveLink(e.target);
+            fetchData('/blood_details', 'Blood Inventory', ['Blood ID', 'Blood Type', 'Collection Date', 'Expiry Date'], blood => `
+                <tr>
+                    <td>${blood.bloodId}</td>
+                    <td><span class="blood-type" style="width:30px;height:30px;font-size:0.8rem;">${blood.bloodType}</span></td>
+                    <td>${blood.collectionDate}</td>
+                    <td>${blood.expiryDate}</td>
+                </tr>`);
+        });
+
+        document.getElementById('branchDetailsBtn').addEventListener('click', (e) => {
+            setActiveLink(e.target);
+            fetchData('/branches', 'Branch Details', ['Branch ID', 'Location', 'Inauguration Date', 'Storage Capacity'], branch => `
+                <tr>
+                    <td>${branch.branchId}</td>
+                    <td>${branch.location}</td>
+                    <td>${branch.inaugurationDate}</td>
+                    <td>${branch.storageCapacity}</td>
+                </tr>`);
+        });
+
+        function setActiveLink(target) {
+            const link = target.closest('a');
+            if (!link) return;
+
+            document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+            link.classList.add('active');
+        }
+
+        function deletePerson(btn) {
+            const aadhar = btn.getAttribute('data-aadhar');
+            const row = btn.closest('tr');
+            const name = row.querySelector('td:first-child').textContent;
+
+            if (confirm(`Are you sure you want to delete ${name} (Aadhar: ${aadhar})? This action cannot be undone.`)) {
+                fetch(`/delete_person/${aadhar}`, {
+                    method: 'DELETE'
+                })
+                    .then(response => response.json())
+                    .then(result => {
+                        if (result.message) {
+                            alert(result.message);
+                            document.getElementById('totalPersonsBtn').click();
+                        } else {
+                            alert('Error: ' + result.error);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('An error occurred while deleting the person.');
+                    });
+            }
+        }
+
+        const modal = document.getElementById('editPersonModal');
+        const editForm = document.getElementById('editPersonForm');
+
+        function editPerson(btn) {
+            const person = JSON.parse(btn.getAttribute('data-person'));
+
+            document.getElementById('editAadhar').value = person.aadhar;
+            document.getElementById('editName').value = person.name;
+
+            let dob = person.dob;
+            if (dob) {
+                const dateObj = new Date(dob);
+                if (!isNaN(dateObj.getTime())) {
+                    dob = dateObj.toISOString().split('T')[0];
+                }
+            }
+            document.getElementById('editDob').value = dob;
+
+            document.getElementById('editGender').value = person.gender;
+            document.getElementById('editBloodGroup').value = person.bloodType;
+
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        editForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const aadhar = document.getElementById('editAadhar').value;
+            const data = {
+                name: document.getElementById('editName').value,
+                dob: document.getElementById('editDob').value,
+                gender: document.getElementById('editGender').value,
+                bloodType: document.getElementById('editBloodGroup').value
+            };
+
+            try {
+                const response = await fetch(`/update_person/${aadhar}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    alert(result.message);
+                    closeModal();
+                    document.getElementById('totalPersonsBtn').click();
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('An error occurred while updating details.');
+            }
+        });
+
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                hamburger.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+
+</html>

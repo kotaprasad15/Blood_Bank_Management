@@ -1,0 +1,2 @@
+- [ ] Edit templates/recipient.html: Add units input field, amount display section, review modal, and update JavaScript for calculations and modal handling.
+- [ ] Edit app.py: Update /receive POST route to handle units, calculate amounts based on blood type, check availability, insert with Amount and random Payment_ID, update quantity.

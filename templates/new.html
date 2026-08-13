@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New User Registration - Blood Bank System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <a href="/">Blood Bank System</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/#about"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="#contact"><i class="fas fa-phone"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="registration-page">
+        <div class="container">
+            <div class="registration-container">
+                <div class="form-header">
+                    <div class="icon-circle">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h1>Register as New User</h1>
+                    <p>Join our blood donation community and help save lives</p>
+                </div>
+
+                <form id="newUserForm" class="registration-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="aadharNo">
+                                <i class="fas fa-id-card"></i>
+                                Aadhar Number
+                            </label>
+                            <input type="text" id="aadharNo" name="aadharNo" required 
+                                   pattern="[0-9]{12}" title="Enter 12-digit Aadhar number"
+                                   placeholder="Enter 12-digit Aadhar number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fullName">
+                                <i class="fas fa-user"></i>
+                                Full Name
+                            </label>
+                            <input type="text" id="fullName" name="fullName" required
+                                   placeholder="Enter your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dob">
+                                <i class="fas fa-calendar-alt"></i>
+                                Date of Birth
+                            </label>
+                            <input type="date" id="dob" name="dob" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">
+                                <i class="fas fa-phone"></i>
+                                Phone Number
+                            </label>
+                            <input type="tel" id="phone" name="phone" required 
+                                   pattern="[0-9]{10}" title="Enter 10-digit phone number"
+                                   placeholder="Enter 10-digit phone number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">
+                                <i class="fas fa-venus-mars"></i>
+                                Gender
+                            </label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="M">Male</option>
+                                <option value="F">Female</option>
+                                <option value="O">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bloodGroup">
+                                <i class="fas fa-tint"></i>
+                                Blood Group
+                            </label>
+                            <select id="bloodGroup" name="bloodGroup" required>
+                                <option value="">Select Blood Group</option>
+                                <option value="A+">A+</option>
+                                <option value="B+">B+</option>
+                                <option value="O+">O+</option>
+                                <option value="AB+">AB+</option>
+                                <option value="A-">A-</option>
+                                <option value="B-">B-</option>
+                                <option value="O-">O-</option>
+                                <option value="AB-">AB-</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="address-section">
+                        <h3><i class="fas fa-map-marker-alt"></i> Address Information</h3>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="D_no">Door Number</label>
+                                <input type="text" id="D_no" name="D_no" placeholder="Enter door number">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="Street_Name">Street Name</label>
+                                <input type="text" id="Street_Name" name="Street_Name" placeholder="Enter street name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="City">City</label>
+                                <input type="text" id="City" name="City" placeholder="Enter city">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="State">State</label>
+                                <input type="text" id="State" name="State" placeholder="Enter state">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="window.history.back()">
+                            <i class="fas fa-arrow-left"></i>
+                            Back
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i>
+                            Register Now
+                        </button>
+                    </div>
+                </form>
+
+                <div class="form-footer">
+                    <p>Already registered? <a href="/old">Login as existing user</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="successModal" class="modal">
+            <div class="modal-content">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Registration Successful!</h3>
+                <p>Welcome to our blood donation community. You can now donate blood or request blood as needed.</p>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" onclick="window.location.href='/'">
+                        Go to Home
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeModal()">
+                        Stay Here
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('newUserForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            
+            const submitButton = event.target.querySelector('button[type="submit"]');
+            const originalText = submitButton.innerHTML;
+            
+            // Show loading state
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Registering...';
+            submitButton.disabled = true;
+            
+            const formData = {
+                aadharNo: document.getElementById('aadharNo').value,
+                fullName: document.getElementById('fullName').value,
+                dob: document.getElementById('dob').value,
+                phone: document.getElementById('phone').value,
+                gender: document.getElementById('gender').value,
+                bloodGroup: document.getElementById('bloodGroup').value,
+                D_no: document.getElementById('D_no').value || '',
+                Street_Name: document.getElementById('Street_Name').value || '',
+                City: document.getElementById('City').value || '',
+                State: document.getElementById('State').value || ''
+            };
+
+            try {
+                const response = await fetch('/new', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+                
+                if (response.ok) {
+                    // Show success modal
+                    document.getElementById('successModal').style.display = 'flex';
+                } else {
+                    throw new Error(result.error || 'Registration failed');
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            } finally {
+                // Reset button
+                submitButton.innerHTML = originalText;
+                submitButton.disabled = false;
+            }
+        });
+
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('successModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Form validation
+        document.getElementById('aadharNo').addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '').substring(0, 12);
+        });
+
+        document.getElementById('phone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '').substring(0, 10);
+        });
+    </script>
+</body>
+</html>
